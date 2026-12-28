@@ -1,0 +1,53 @@
+<mesh name="left_link_mount" file="dg5f_s/left/link_mount.STL" />
+  
+<mesh name="left_link_base" file="dg5f_s/left/link_base.STL" />
+  
+<mesh name="left_link_1_1" file="dg5f_s/left/link_1_1.STL" />
+  
+<mesh name="left_link_1_2" file="dg5f_s/left/link_1_2.STL" />
+  
+<mesh name="left_link_1_3" file="dg5f_s/left/link_1_3.STL" />
+  
+<mesh name="left_link_1_4" file="dg5f_s/left/link_1_4.STL" />
+  
+<mesh name="left_link_1_tip" file="dg5f_s/left/link_1_tip.STL" />
+  
+<mesh name="left_link_2_1" file="dg5f_s/left/link_2_1.STL" />
+  
+<mesh name="left_link_2_2" file="dg5f_s/left/link_2_2.STL" />
+  
+<mesh name="left_link_2_3" file="dg5f_s/left/link_2_3.STL" />
+  
+<mesh name="left_link_2_4" file="dg5f_s/left/link_2_4.STL" />
+  
+<mesh name="left_link_2_tip" file="dg5f_s/left/link_2_tip.STL" />
+  
+<mesh name="left_link_3_1" file="dg5f_s/left/link_3_1.STL" />
+  
+<mesh name="left_link_3_2" file="dg5f_s/left/link_3_2.STL" />
+  
+<mesh name="left_link_3_3" file="dg5f_s/left/link_3_3.STL" />
+  
+<mesh name="left_link_3_4" file="dg5f_s/left/link_3_4.STL" />
+  
+<mesh name="left_link_3_tip" file="dg5f_s/left/link_3_tip.STL" />
+  
+<mesh name="left_link_4_1" file="dg5f_s/left/link_4_1.STL" />
+  
+<mesh name="left_link_4_2" file="dg5f_s/left/link_4_2.STL" />
+  
+<mesh name="left_link_4_3" file="dg5f_s/left/link_4_3.STL" />
+  
+<mesh name="left_link_4_4" file="dg5f_s/left/link_4_4.STL" />
+  
+<mesh name="left_link_4_tip" file="dg5f_s/left/link_4_tip.STL" />
+  
+<mesh name="left_link_5_1" file="dg5f_s/left/link_5_1.STL" />
+  
+<mesh name="left_link_5_2" file="dg5f_s/left/link_5_2.STL" />
+  
+<mesh name="left_link_5_3" file="dg5f_s/left/link_5_3.STL" />
+  
+<mesh name="left_link_5_4" file="dg5f_s/left/link_5_4.STL" />
+  
+<mesh name="left_link_5_tip" file="dg5f_s/left/link_5_tip.STL" />

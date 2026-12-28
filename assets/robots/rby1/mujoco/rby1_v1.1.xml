@@ -1,0 +1,240 @@
+<mujoco model="rby1a_v1.1">
+  <compiler angle="radian" autolimits="true" eulerseq="xyz" />
+
+  <default>
+    <joint armature="10" damping="50" range="-3.14 3.14" />
+    <material specular="0.5" shininess="0.25" />
+  </default>
+
+  <visual>
+      <map force="0.1" zfar="30"/>
+      <rgba haze="0.15 0.25 0.35 1"/>
+      <quality shadowsize="4096"/>
+      <global offwidth="800" offheight="800"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512" />
+    <texture name="plane" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 0.15 0.2" width="512" height="512"
+      mark="cross" markrgb=".8 .8 .8" />
+    <material name="plane" reflectance="0.3" texture="plane" texrepeat="1 1" texuniform="true" />
+
+    <include file="./assets/materials.xml" />
+    <include file="./assets/base/assets.xml" />
+    <include file="./assets/WHEEL/assets.xml" />
+    <include file="./assets/EE_BODY/assets.xml" />
+    <include file="./assets/EE_FINGER/assets.xml" />
+    <include file="./assets/FT_SENSOR_L/assets.xml" />
+    <include file="./assets/FT_SENSOR_R/assets.xml" />
+    <include file="./assets/LINK_1/assets.xml" />
+    <include file="./assets/LINK_2/assets.xml" />
+    <include file="./assets/LINK_3/assets.xml" />
+    <include file="./assets/LINK_4/assets.xml" />
+    <include file="./assets/LINK_5/assets.xml" />
+    <include file="./assets/LINK_6/assets.xml" />
+    <include file="./assets/LINK_7/assets.xml" />
+    <include file="./assets/LINK_8/assets.xml" />
+    <include file="./assets/LINK_9/assets.xml" />
+    <include file="./assets/LINK_10/assets.xml" />
+    <include file="./assets/LINK_11/assets.xml" />
+    <include file="./assets/LINK_12_V1.1/assets.xml" />
+    <include file="./assets/LINK_13_V1.1/assets.xml" />
+    <include file="./assets/LINK_14/assets.xml" />
+    <include file="./assets/LINK_15/assets.xml" />
+    <include file="./assets/LINK_16/assets.xml" />
+    <include file="./assets/LINK_17/assets.xml" />
+    <include file="./assets/LINK_18/assets.xml" />
+    <include file="./assets/LINK_19_V1.1/assets.xml" />
+    <include file="./assets/LINK_20_V1.1/assets.xml" />
+    <include file="./assets/PAN_TILT_1/assets.xml" />
+    <include file="./assets/PAN_TILT_2/assets.xml" />
+    <include file="./assets/PAN_TILT_3/assets.xml" />
+  </asset>
+
+  <worldbody>
+    <geom name="floor" pos="0 0 0" size="0 0 .25" type="plane" material="plane" condim="1"
+      solimp="0.95 0.99 0.001 0.5 2" friction="0.05 0.001 0.05" />
+    <light directional="true" diffuse=".8 .8 .8" specular="0 0 0" pos="0 0 5" dir="0 0 -1" castshadow="false" />
+
+    <body name="base">
+      <inertial pos="-0.06157942 -0.00142271 0.13513861" mass="54.08132528" fullinertia="1.2398846 2.6949242 3.3853252 0.02269985 0.16711683 -0.00577778" />
+      <joint name="world_j" type="free" limited="false" actuatorfrclimited="false" />
+      <include file="./assets/base/geoms.xml" />
+
+      <body name="wheel_r" pos="0.228 -0.265 0.1">
+        <inertial pos="0 -0.00073938 0" quat="0.707107 0 0 0.707107" mass="1.37784" diaginertia="0.00811815 0.00426657 0.00426657" />
+        <joint name="right_wheel" pos="0 0 0" axis="0 -1 0" limited="false" />
+        <include file="./assets/WHEEL/geoms.xml" />
+      </body>
+      <body name="wheel_l" pos="0.228 0.265 0.1">
+        <inertial pos="0 0.00073938 0" quat="0.707107 0 0 0.707107" mass="1.37784" diaginertia="0.00811815 0.00426657 0.00426657" />
+        <joint name="left_wheel" pos="0 0 0" axis="0 -1 0" limited="false" />
+        <include file="./assets/WHEEL/geoms.xml" />
+      </body>
+      <body name="link_torso_0" pos="0 0 0.2805">
+        <inertial pos="-0.09350012 0.00306558 4.6e-07" mass="2.19" fullinertia="0.01366585 0.00903189 0.01757117 0.00038089 -8e-08 -7e-08" />
+        <joint name="torso_0" pos="0 0 0" axis="1 0 0" limited="true" range="-0.261799388 0.261799388" />
+        <include file="./assets/LINK_1/geoms.xml" />
+        <geom size="0.105 0.115" pos="-0.115 0 0" quat="0.707105 0 0.707108 0" class="in-model-collision" />
+        <body name="link_torso_1">
+          <inertial pos="0.00727385 -0.01701364 0.06564474" mass="9.954" fullinertia="0.14971371 0.14093824 0.03552073 -0.00141279 -0.01017262 -0.01121524" />
+          <joint name="torso_1" pos="0 0 0" axis="0 1 0" limited="true" range="-0.523598776 1.570796327" />
+          <include file="./assets/LINK_2/geoms.xml" />
+          <geom size="0.115 0.11" pos="0.01 0 0.24" class="in-model-collision" />
+          <body name="link_torso_2" pos="0 0 0.35">
+            <inertial pos="0.00650341 -0.01765522 0.0552474" mass="10.077" fullinertia="0.12957337 0.12337996 0.03378307 -0.0013922 -0.00912737 -0.01025914" />
+            <joint name="torso_2" pos="0 0 0" axis="0 1 0" limited="true" range="-2.443460953 1.396263402" />
+            <include file="./assets/LINK_3/geoms.xml" />
+            <geom size="0.095 0.08" pos="0.025 0 0.23" class="in-model-collision" />
+            <body name="link_torso_3" pos="0 0 0.35">
+              <inertial pos="-0.00578688 -0.01723323 5.661e-05" mass="4.592" fullinertia="0.00931412 0.0101919 0.0104781 0.00045258 -2.91e-06 -1.376e-05" />
+              <joint name="torso_3" pos="0 0 0" axis="0 1 0" limited="true" range="-0.785398163 1.570796327" />
+              <include file="./assets/LINK_4/geoms.xml" />
+              <body name="link_torso_4">
+                <inertial pos="-0.09057471 5.022e-05 0.02506847" mass="5.48" fullinertia="0.01776815 0.03018265 0.02409498 2.277e-05 -0.0088859 8.42e-06" />
+                <joint name="torso_4" pos="0 0 0" axis="1 0 0" limited="true" range="-0.523598776 0.523598776" />
+                <include file="./assets/LINK_5/geoms.xml" />
+                <geom size="0.105 0.1" pos="-0.07 0 0.0385" quat="0.707105 0 0.707108 0" class="in-model-collision" />
+                <body name="link_torso_5" pos="0 0 0.309427">
+                  <inertial pos="-0.02348446 0.00034775 -0.02659412154" mass="14.97" fullinertia="0.24619135 0.21486528 0.1813523 0.00066824 0.02025945 -2.428e-05" />
+                  <joint name="torso_5" pos="0 0 0" axis="0 0 1" limited="true" range="-2.967059728 2.967059728" />
+                  <include file="./assets/LINK_6/geoms.xml" />
+                  <geom size="0.155 0.0675" pos="0 0 0.0075" class="in-model-collision" />
+                  <body name="link_head_0" pos="0.022 0.0 0.120073451525">
+                    <inertial pos="-0.00800549 0 -0.01100353154" mass="0.0758211" fullinertia="3.307e-05 2.209e-05 3.796e-05 0 -2.9e-06 0" />
+                    <include file="./assets/PAN_TILT_1/geoms.xml" />
+                  </body>
+                  <body name="link_right_arm_0" pos="0 -0.22 0.0800735">
+                    <inertial pos="-0.00355726 0.02984003 -0.01086216" mass="1.31" fullinertia="0.0023848 0.00463439 0.00462737 0.00042167 -0.00015329 5e-08" />
+                    <joint name="right_arm_0" pos="0 0 0" axis="0 0.939693 -0.34202" limited="true" range="-3.141592654 3.141592654" />
+                    <include file="./assets/LINK_7/geoms.xml" />
+                    <geom size="0.075 0.035" pos="-0.015 0.018 -0.008" quat="0.707105 0 0.707108 0" class="in-model-collision" />
+                    <body name="link_right_arm_1">
+                      <inertial pos="-0.0026396 -0.00202146 -0.01563682" mass="2.5" fullinertia="0.00442018 0.00492597 0.00304439 -2.96e-06 0.00016344 -0.0001676" />
+                      <joint name="right_arm_1" pos="0 0 0" axis="1 0 0" limited="true" range="-3.141592654 0.017453293" />
+                      <include file="./assets/LINK_8/geoms.xml" />
+                      <geom size="0.05 0.1" pos="0 0 -0.1" class="in-model-collision" />
+                      <body name="link_right_arm_2">
+                        <inertial pos="0.00133269 -0.00164254 -0.16276196" mass="2.726" fullinertia="0.01105301 0.01040278 0.00368709 3.481e-05 0.00061779 -0.00040193" />
+                        <joint name="right_arm_2" pos="0 0 0" axis="0 0 1" limited="true" range="-3.141592654 3.141592654" />
+                        <include file="./assets/LINK_9/geoms.xml" />
+                        <geom size="0.05 0.04" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" class="in-model-collision" />
+                        <body name="link_right_arm_3" pos="0.031 0 -0.276">
+                          <inertial pos="-0.01625705 -0.00611018 -0.04711056" mass="2.444" fullinertia="0.00934869 0.00951243 0.00261442 0.00027864 -0.00172451 0.0007552" />
+                          <joint name="right_arm_3" pos="0 0 0" axis="0 1 0" limited="true" range="-2.617993878 0.017453293" />
+                          <include file="./assets/LINK_10/geoms.xml" />
+                          <geom size="0.04 0.0575" pos="-0.031 0 -0.1075" class="in-model-collision" />
+                          <body name="link_right_arm_4" pos="-0.031 0 -0.256">
+                            <inertial pos="-1.1e-07 -0.02667664 0.06275907" mass="0.35" fullinertia="0.00066443 0.0006051 0.00032845 0 0 -0.00020552" />
+                            <joint name="right_arm_4" pos="0 0 0" axis="0 0 1" limited="true" range="-3.141592654 3.141592654" />
+                            <include file="./assets/LINK_11/geoms.xml" />
+                            <geom size="0.035 0.0475" pos="0 -0.038 0.0175" class="in-model-collision" />
+                            <body name="link_right_arm_5">
+                              <inertial pos="0.00334191 -0.00475634 -0.02542199" mass="1.76" fullinertia="0.00288893 0.00285832 0.00175652 -2.685e-05 -5.39e-05 0.00021747" />
+                              <joint name="right_arm_5" pos="0 0 0" axis="0 1 0" limited="true" range="-1.570796327 1.919862177" />
+                              <include file="./assets/LINK_12_V1.1/geoms.xml" />
+                              <geom size="0.075 0.026" pos="0 0 -0.024" class="in-model-collision" />
+                              <body name="link_right_arm_6">
+                                <inertial pos="0.00024951 -0.00019562 -0.10711364" mass="0.45" fullinertia="0.00053613 0.00031578 0.00075258 9.16e-06 1.79e-06 -8.51e-06" />
+                                <joint name="right_arm_6" pos="0 0 0" axis="0 0 1" limited="true" range="-2.967059728 2.967059728" />
+                                <include file="./assets/LINK_13_V1.1/geoms.xml" />
+                                <body name="EE_BODY_R" pos="0 0 -0.1261">
+                                  <inertial pos="0.00212703 6.15e-06 -0.04287226" mass="0.6" fullinertia="0.00051111 0.0007643 0.00075852 3.618e-05 -1.006e-05 0" />
+                                  <include file="./assets/EE_BODY/geoms.xml" />
+                                </body>
+                                <body name="ee_finger_r1" pos="0.003 0 -0.2001">
+                                  <inertial pos="0.00278346 -3.29e-06 -0.02670162" mass="0.04" fullinertia="1.282e-05 1.486e-05 2.57e-06 0 0 -5.1e-07" />
+                                  <joint name="gripper_finger_r1" pos="0 0 0" axis="-1 0 0" type="slide" limited="true" range="-0.05 0" />
+                                  <include file="./assets/EE_FINGER/geoms.xml" />
+                                </body>
+                                <body name="ee_finger_r2" pos="-0.003 0 -0.2001" quat="4.48966e-11 0 0 1">
+                                  <inertial pos="0.00278346 -3.29e-06 -0.02670162" mass="0.04" fullinertia="1.282e-05 1.486e-05 2.57e-06 -3.194737276e-23 7.986843178e-24 -5.1e-07" />
+                                  <joint name="gripper_finger_r2" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.05" />
+                                  <include file="./assets/EE_FINGER/geoms.xml" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="link_left_arm_0" pos="0 0.22 0.0800735">
+                    <inertial pos="-0.00355726 -0.02984003 -0.01086215954" mass="1.31" fullinertia="0.0023848 0.00463439 0.00462737 -0.00042167 -0.00015329 -5e-08" />
+                    <joint name="left_arm_0" pos="0 0 0" axis="0 0.939693 0.34202" limited="true" range="-3.141592654 3.141592654" />
+                    <include file="./assets/LINK_14/geoms.xml" />
+                    <geom size="0.075 0.035" pos="-0.015 -0.018 -0.008" quat="0.707105 0 0.707108 0" class="in-model-collision" />
+                    <body name="link_left_arm_1">
+                      <inertial pos="-0.0026396 0.00202146 -0.01563681954" mass="2.5" fullinertia="0.00442018 0.00492597 0.00304439 2.96e-06 0.00016344 0.0001676" />
+                      <joint name="left_arm_1" pos="0 0 0" axis="1 0 0" limited="true" range="-0.017453293 3.141592654" />
+                      <include file="./assets/LINK_15/geoms.xml" />
+                      <geom size="0.05 0.1" pos="0 0 -0.1" class="in-model-collision" />
+                      <body name="link_left_arm_2">
+                        <inertial pos="0.00133269 0.00164254 -0.1627619595" mass="2.726" fullinertia="0.01105301 0.01040278 0.00368709 -3.481e-05 0.00061779 0.00040193" />
+                        <joint name="left_arm_2" pos="0 0 0" axis="0 0 1" limited="true" range="-3.141592654 3.141592654" />
+                        <include file="./assets/LINK_16/geoms.xml" />
+                        <geom size="0.05 0.04" pos="0.026 0 -0.276" quat="0.707105 0.707108 0 0" class="in-model-collision" />
+                        <body name="link_left_arm_3" pos="0.031 0 -0.276">
+                          <inertial pos="-0.01625705 0.00611018 -0.04711055954" mass="2.444" fullinertia="0.00934869 0.00951243 0.00261442 -0.00027864 -0.00172451 -0.0007552" />
+                          <joint name="left_arm_3" pos="0 0 0" axis="0 1 0" limited="true" range="-2.617993878 0.017453293" />
+                          <include file="./assets/LINK_17/geoms.xml" />
+                          <geom size="0.04 0.0575" pos="-0.031 0 -0.1075" class="in-model-collision" />
+                          <body name="link_left_arm_4" pos="-0.031 0 -0.256">
+                            <inertial pos="-1.1e-07 0.02667664 0.06275907046" mass="0.35" fullinertia="0.00066443 0.0006051 0.00032845 0 0 0.00020552" />
+                            <joint name="left_arm_4" pos="0 0 0" axis="0 0 1" limited="true" range="-3.141592654 3.141592654" />
+                            <include file="./assets/LINK_18/geoms.xml" />
+                            <geom size="0.035 0.0475" pos="0 0.038 0.0175" class="in-model-collision" />
+                            <body name="link_left_arm_5">
+                              <inertial pos="0.00334191 0.00475634 -0.02542198954" mass="1.76" fullinertia="0.00288893 0.00285832 0.00175652 2.685e-05 -5.39e-05 -0.00021747" />
+                              <joint name="left_arm_5" pos="0 0 0" axis="0 1 0" limited="true" range="-1.570796327 1.919862177" />
+                              <include file="./assets/LINK_19_V1.1/geoms.xml" />
+                              <geom size="0.075 0.026" pos="0 0 -0.024" class="in-model-collision" />
+                              <body name="link_left_arm_6">
+                                <inertial pos="-0.00024951 0.00019562 -0.1071136395" mass="0.45" fullinertia="0.00053613 0.00031578 0.00075258 9.16e-06 -1.79e-06 8.51e-06" />
+                                <joint name="left_arm_6" pos="0 0 0" axis="0 0 1" limited="true" range="-2.967059728 2.967059728" />
+                                <include file="./assets/LINK_20_V1.1/geoms.xml" />
+                                <body name="EE_BODY_L" pos="0 0 -0.1261">
+                                  <inertial pos="0.00212703 -6.15e-06 -0.04287225954" mass="0.6" fullinertia="0.00051111 0.0007643 0.00075852 -3.618e-05 -1.006e-05 0" />
+                                  <include file="./assets/EE_BODY/geoms.xml" />
+                                </body>
+                                <body name="ee_finger_l1" pos="-0.003 0 -0.2001" >
+                                  <inertial pos="0.00878346 -3.29e-06 -0.02670161954" mass="0.04" fullinertia="1.282e-05 1.486e-05 2.57e-06 0 0 -5.1e-07" />
+                                  <joint name="gripper_finger_l1" pos="0 0 0" axis="-1 0 0" type="slide" limited="true" range="-0.05 0" />
+                                  <include file="./assets/EE_FINGER/geoms.xml" />
+                                </body>
+                                <body name="ee_finger_l2" pos="0.003 0 -0.2001" >
+                                  <inertial pos="-0.00878346 3.29000025e-06 -0.02670161954" mass="0.04" fullinertia="1.282e-05 1.486e-05 2.57e-06 1.831780961e-16 4.579452401e-17 5.1e-07" />
+                                  <joint name="gripper_finger_l2" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.05" />
+                                  <include file="./assets/EE_FINGER/geoms.xml" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="link_head_1" pos="0.022 0 0.140073">
+                    <inertial pos="-0.0115068 -0.0011427 -0.00031579" quat="0.354317 0.578329 0.650884 0.341093" mass="0.0745058" diaginertia="2.45449e-05 2.18237e-05 1.72614e-05" />
+                    <joint name="head_0" pos="0 0 0" axis="0 0 1" limited="true" range="-0.523 0.523" />
+                    <include file="./assets/PAN_TILT_2/geoms.xml" />
+                    <body name="link_head_2">
+                      <inertial pos="-0.00081966 0.00099024 0.022837" quat="0.797736 0.60274 0.0137914 -0.0114992" mass="0.0358537" diaginertia="2.04697e-05 1.31161e-05 1.02242e-05" />
+                      <joint name="head_1" pos="0 0 0" axis="0 1 0" limited="true" range="-0.35 1.57" />
+                      <include file="./assets/PAN_TILT_3/geoms.xml" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="right_finger" joint1="gripper_finger_r1" joint2="gripper_finger_r2" polycoef="0 -1 0 0 0" />
+    <joint name="left_finger" joint1="gripper_finger_l1" joint2="gripper_finger_l2" polycoef="0 -1 0 0 0" />
+  </equality>
+</mujoco>

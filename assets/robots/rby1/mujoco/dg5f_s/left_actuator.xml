@@ -1,0 +1,40 @@
+<position name="left_joint_1_1_position" joint="left_joint_1_1" />
+    
+<position name="left_joint_1_2_position" joint="left_joint_1_2" />
+    
+<position name="left_joint_1_3_position" joint="left_joint_1_3" />
+    
+<position name="left_joint_1_4_position" joint="left_joint_1_4" />
+    
+<position name="left_joint_2_1_position" joint="left_joint_2_1" />
+    
+<position name="left_joint_2_2_position" joint="left_joint_2_2" />
+    
+<position name="left_joint_2_3_position" joint="left_joint_2_3" />
+    
+<position name="left_joint_2_4_position" joint="left_joint_2_4" />
+    
+<position name="left_joint_3_1_position" joint="left_joint_3_1" />
+    
+<position name="left_joint_3_2_position" joint="left_joint_3_2" />
+    
+<position name="left_joint_3_3_position" joint="left_joint_3_3" />
+    
+<position name="left_joint_3_4_position" joint="left_joint_3_4" />
+    
+<position name="left_joint_4_1_position" joint="left_joint_4_1" />
+    
+<position name="left_joint_4_2_position" joint="left_joint_4_2" />
+    
+<position name="left_joint_4_3_position" joint="left_joint_4_3" />
+    
+<position name="left_joint_4_4_position" joint="left_joint_4_4" />
+    
+<position name="left_joint_5_1_position" joint="left_joint_5_1" />
+    
+<position name="left_joint_5_2_position" joint="left_joint_5_2" />
+    
+<position name="left_joint_5_3_position" joint="left_joint_5_3" />
+    
+<position name="left_joint_5_4_position" joint="left_joint_5_4" />
+  

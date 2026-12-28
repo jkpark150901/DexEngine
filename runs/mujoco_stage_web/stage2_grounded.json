@@ -1,0 +1,20 @@
+{
+  "gate": "ERROR",
+  "source_frames": 601,
+  "frames": 661,
+  "stretch": 1.0994349646904709,
+  "speed_p99": 0.8695652173913432,
+  "speed_max": 0.8695652173913826,
+  "grasp_bad_fraction": null,
+  "ik_ok": true,
+  "object_xy": [
+    -0.3,
+    -0.05
+  ],
+  "yaw_deg": -90.0,
+  "ik_pos_p99_mm": 4.5824806825283115,
+  "ik_pos_max_mm": 4.751794328817663,
+  "ik_rot_p99_deg": 0.8205485216397072,
+  "contact_labels": false,
+  "note": "MuJoCo speed/grasp gate only; Isaac collision and placement guards are not evaluated"
+}

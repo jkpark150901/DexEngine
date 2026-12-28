@@ -35,6 +35,10 @@ retarget = [
     # Step 4 (D24, dexengine/data/objects/hull.py) reads object USDs with pxr under the retargeting interpreter; the
     # same pin as the isaac extra and the recorded retargeting environment.
     "usd-core==25.11",
+    # dexengine/rl/mjwarp + scripts/stage3_mujoco_rl.py (the MuJoCo-warp Stage 3 training path, docs/dexcanvas_mujoco_stages.md):
+    # the same skrl version Isaac Lab Stage 3 uses (docs/installation.md), so the two paths' PPO is the same code.
+    "skrl==1.4.3",
+    "gymnasium",
     # The canonical CoACD decomposition (dexengine/retarget/decompose) checks its OpenMP pool with threadpoolctl; the
     # recorded retargeting environment has 3.6.0 (there as a scikit-learn dependency).
     "threadpoolctl==3.6.0",
